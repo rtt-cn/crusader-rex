@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, interactive-widget=resizes-content, viewport-fit=cover">
+<meta name="theme-color" content="#444">
+<meta charset="UTF-8">
+<title>CRUSADER REX</title>
+<link rel="icon" href="Cross_of_the_Knights_Templar.svg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/common/client.css">
+<link rel="stylesheet" href="/common/columbia.css">
+<link rel="stylesheet" href="play.css">
+<script defer src="/common/client.js"></script>
+<script defer src="data.js"></script>
+<script defer src="play.js"></script>
+</head>
+<body>
+
+<header>
+	<div id="toolbar">
+		<details>
+			<summary><img src="/images/cog.svg"></summary>
+			<menu>
+				<li onclick="set_spread_layout()">Spread blocks
+				<li onclick="set_stack_layout()">Stack blocks
+				<li class="separator">
+				<li><a href="info/notes.html" target="_blank">Notes</a>
+				<li><a href="info/rules.html" target="_blank">Rules</a>
+				<li><a href="info/cards.html" target="_blank">Cards</a>
+				<li><a href="info/blocks.html" target="_blank">Blocks</a>
+			</menu>
+		</details>
+		<button onclick="toggle_blocks()"><img src="/images/earth-africa-europe.svg"></button>
+	</div>
+</header>
+
+<aside>
+	<div id="roles">
+		<div class="role" id="role_Franks">
+			<div class="role_name">Franks</div>
+			<div class="role_stat" id="frank_vp">VP</div>
+			<div class="role_user">-</div>
+			<div class="role_info"><div class="show card card_back" id="frank_card"></div></div>
+		</div>
+		<div class="role" id="role_Saracens">
+			<div class="role_name">Saracens</div>
+			<div class="role_stat" id="saracen_vp">VP</div>
+			<div class="role_user">-</div>
+			<div class="role_info"><div class="show card card_back" id="saracen_card"></div></div>
+		</div>
+		<div id="turn_info">-</div>
+	</div>
+	<div id="log"></div>
+</aside>
+
+<main data-min-zoom="1" data-max-zoom="2" data-map-width="1323" data-map-height="2475">
+
+<div id="padmap">
+<div id="map">
+
+<details id="battle">
+<summary id="battle_header"></summary>
+<div id="ER"></div>
+<div id="EC"></div>
+<div id="EF"></div>
+<div id="FF"></div>
+<div id="FC"></div>
+<div id="FR"></div>
+<div id="battle_message"></div>
+</details>
+
+<svg id="svgmap" width="1275px" height="2475px" viewBox="0 0 1275 2475">
+<path id="sea" d="M219 217v893H58l1 1195 96-60 76-77 69-103 40-110 10-50-2-148-23-182 32-23-17-72 30-35 15-140 40-35 25-100-25-40 10-25 60-20v-35l-35-60 15-75 65-60 70-40-75-60-60-80-10-70 5-25-40-60h-70l-70-35-15-50 15-50-25-55 50-55Z" />
+</svg>
+<div id="roads"></div>
+<div id="blocks"></div>
+<div id="offmap" style="visibility:hidden"></div>
+<div id="towns"></div>
+<div id="timeline" class="year_1187"></div>
+</div>
+</div>
+
+<div class="hand">
+<div id="card+1" class="card card_assassins"></div>
+<div id="card+2" class="card card_guide"></div>
+<div id="card+3" class="card card_intrigue"></div>
+<div id="card+4" class="card card_jihad"></div>
+<div id="card+5" class="card card_manna"></div>
+<div id="card+6" class="card card_winter_campaign"></div>
+<div id="card+7" class="card card_3"></div>
+<div id="card+8" class="card card_3"></div>
+<div id="card+9" class="card card_3"></div>
+<div id="card+10" class="card card_3"></div>
+<div id="card+11" class="card card_3"></div>
+<div id="card+12" class="card card_3"></div>
+<div id="card+13" class="card card_2"></div>
+<div id="card+14" class="card card_2"></div>
+<div id="card+15" class="card card_2"></div>
+<div id="card+16" class="card card_2"></div>
+<div id="card+17" class="card card_2"></div>
+<div id="card+18" class="card card_2"></div>
+<div id="card+19" class="card card_2"></div>
+<div id="card+20" class="card card_2"></div>
+<div id="card+21" class="card card_2"></div>
+<div id="card+22" class="card card_1"></div>
+<div id="card+23" class="card card_1"></div>
+<div id="card+24" class="card card_1"></div>
+<div id="card+25" class="card card_1"></div>
+<div id="card+26" class="card card_1"></div>
+<div id="card+27" class="card card_1"></div>
+<div id="back+1" class="card card_back"></div>
+<div id="back+2" class="card card_back"></div>
+<div id="back+3" class="card card_back"></div>
+<div id="back+4" class="card card_back"></div>
+<div id="back+5" class="card card_back"></div>
+<div id="back+6" class="card card_back"></div>
+</div>
+
+</main>
+
+<footer id="status"></footer>
+
+</body>

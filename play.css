@@ -1,0 +1,507 @@
+main { background-color: slategray; }
+aside { background-color: silver; }
+header { background-color: gainsboro; }
+body.Franks header.your_turn { background-color: #f7de46; /* 50% mix of khaki and gold */ }
+body.Saracens header.your_turn { background-color: hsl(120, 50%, 70%); } /* 50% hsl mix of darkseagreen and lightgreen */
+#role_Franks { background-color: khaki; }
+#role_Saracens { background-color: darkseagreen; }
+#chat_text .Franks { background-color: var(--yellow) }
+#chat_text .Saracens { background-color: var(--green) }
+#turn_info { background-color: gainsboro; }
+
+#log { background-color: whitesmoke; }
+#log div { padding-left: 24px; text-indent: -12px; }
+#log div.i { padding-left: 36px; text-indent: -12px; }
+#log .h1 { background-color: #246; color: white; font-weight: bold; }
+#log .F { background-color: khaki; }
+#log .S { background-color: darkseagreen; }
+#log .h3 { background-color: lightgray; }
+#log .h4 { font-style: italic; text-decoration: underline; }
+#log .tip:hover { text-decoration: underline; cursor: pointer; }
+
+#map #timeline {
+	position: absolute;
+	width: 88px; height: 35px; top: 2410px;
+	background-image: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.3), rgba(255,255,255,0.8));
+}
+
+#map #timeline.year_1187 { left: 702px; }
+#map #timeline.year_1188 { left: 793px; width: 89px; }
+#map #timeline.year_1189 { left: 885px; }
+#map #timeline.year_1190 { left: 976px; width: 89px; }
+#map #timeline.year_1191 { left: 1068px; }
+#map #timeline.year_1192 { left: 1160px; width: 85px; }
+
+#turn {
+	padding: 8px 0px 8px 8px;
+	border-bottom: 1px solid black;
+	white-space: pre-wrap;
+	font-style: italic;
+	font-size: 12px;
+	line-height: 18px;
+	font-family: "Source Serif SmText";
+}
+
+.hand {
+	margin: 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	min-height: 348px;
+	gap: 16px;
+	min-width: 750px;
+	padding: 24px;
+}
+
+@media (max-width: 800px) {
+	.hand {
+		min-width: 1275px;
+	}
+}
+
+.card {
+	background-size: cover;
+	background-repeat: no-repeat;
+	width: 224px;
+	height: 348px;
+	border-radius: 12px;
+	box-shadow: 1px 1px 4px #0008;
+	transition: 100ms;
+	display: none;
+}
+
+.card.show {
+	display: block;
+}
+
+.card.enabled:hover {
+	transform: translateY(-8px);
+}
+
+.card.enabled {
+	cursor: pointer;
+}
+
+.card.disabled {
+	filter: grayscale(100%);
+}
+
+.role_info .card.prior {
+	filter: grayscale(100%) contrast(70%) brightness(120%);
+}
+
+
+.role_info {
+	overflow: clip;
+	transition: height 100ms, padding 100ms;
+	height: 84px;
+	padding: 12px 0;
+}
+
+.role_info .card {
+	width: 168px;
+	height: 261px;
+	border-radius: 9px;
+	margin: 0 auto;
+}
+
+.role:hover .role_info {
+	height: 261px;
+}
+
+@media (max-height: 650px) {
+	.role:not(:hover) .role_info { display: none; }
+}
+
+@media (max-height: 800px) {
+	#turn_info { display: none; }
+	.role_info { height: 60px; padding: 8px 0; }
+}
+
+/* MAP */
+
+#padmap {
+	margin: 0 auto;
+	width: 1275px;
+	height: 2475px;
+	padding: 0 24px;
+}
+
+#map {
+	margin: 0;
+	box-shadow: 0px 1px 8px #0008;
+	width: 1275px;
+	height: 2475px;
+	background-color: #224467;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+#map { background-image: url("map75.jpg") }
+@media (min-resolution: 97dpi) {
+	#map { background-image: url("map150.jpg") }
+}
+
+#map > * {
+	position: absolute;
+}
+
+#map.hide_blocks #blocks {
+	visibility: hidden;
+}
+
+.town {
+	position: absolute;
+	opacity: 0.0;
+	z-index: 1;
+	border: 5px solid white;
+	width: 70px;
+	height: 70px;
+	border-radius: 50%;
+}
+.town.highlight {
+	cursor: pointer;
+	opacity: 0.6;
+	z-index: 9;
+}
+.town.highlight.bad {
+	border-style: dashed;
+}
+.town.tip {
+	opacity: 1;
+	border-color: yellow;
+	border-style: dashed;
+	z-index: 9;
+}
+.town.muster {
+	opacity: 0.6;
+	border-color: brown;
+	z-index: 9;
+}
+.town.muster.highlight {
+	box-shadow: 0 0 0 4px white;
+}
+
+.town.battle {
+	opacity: 1;
+	border-color: #700c;
+	background-color: #6008;
+}
+
+#sea {
+	fill: dodgerblue;
+	stroke: white;
+	stroke-width: 5;
+	opacity: 0.6;
+}
+
+#sea { visibility: hidden; }
+#sea.highlight { visibility: visible; cursor: pointer; }
+
+.road {
+	position: absolute;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	text-align: center;
+	line-height: 24px;
+	font-size: 16px;
+	font-weight: bold;
+	background-color: hsl(35, 15%, 50%);
+	color: hsl(35, 15%, 30%);
+	box-shadow: 0px 0px 4px 1px #0004;
+}
+
+.road.Franks { background-color: khaki; color: hsl(54, 27%, 35%); }
+.road.Saracens { background-color: seagreen; color: honeydew; }
+
+/* BLOCKS */
+
+body.shift .block.known:hover {
+	filter: none;
+	transform: scale(2) !important;
+	transition: 100ms;
+	z-index: 100;
+}
+
+#map .block { position: absolute; z-index: 2; }
+#map .block.highlight { z-index: 3; }
+#map .block.selected { z-index: 4; }
+#map .block.known { z-index: 5; }
+#map .block.known:hover { z-index: 6; }
+
+#battle .block { position: relative; }
+
+.block {
+	background-repeat: no-repeat;
+	width: 60px;
+	height: 60px;
+	box-shadow: 0px 0px 2px 1px #0002;
+}
+
+.block.Franks.known { background-color: #ffefcf; }
+.block.Saracens.known { background-color: #176832; }
+
+.block.Franks { border: 3px solid darkkhaki; background-color: khaki; }
+.block.Saracens { border: 3px solid seagreen; background-color: darkseagreen; }
+.block.Assassins { border: 3px solid rebeccapurple; background-color: rebeccapurple; }
+
+.block.Franks.highlight { border-color: white; }
+.block.Saracens.highlight { border-color: white; }
+.block.Assassins.highlight { border-color: white; }
+
+.block.Franks.selected { border-color: crimson; }
+.block.Saracens.selected { border-color: yellow; }
+.block.Assassins.selected { border-color: yellow; }
+
+.hit .block.highlight { border-color: black; }
+
+.block.Franks.highlight:not(.selected) { box-shadow: 0 0 3px white; }
+.hit .block.Franks.highlight { box-shadow: 0px 0px 2px 1px #0002; }
+
+.block.highlight { cursor: pointer; }
+.block.moved { filter: brightness(80%) grayscale(40%); }
+.block.removed { filter: brightness(60%) grayscale(40%); }
+.block.highlight.moved { filter: brightness(95%) grayscale(40%); }
+
+#map .block.castle.known { filter: grayscale(50%); }
+#map.stack_layout .block.castle { filter: grayscale(90%); }
+
+.block.castle:not(.known) {
+	background-image: url("badges/stone-tower.svg");
+	background-size: 60%;
+	background-position: center;
+}
+.block.besieging:not(.known) {
+	background-image: url("badges/trebuchet.svg");
+	background-size: 60%;
+	background-position: center;
+}
+.block.winter_campaign:not(.known) {
+	background-image: url("badges/camping-tent.svg");
+	background-size: 60%;
+	background-position: center;
+}
+.block.Franks.jihad:not(.known) {
+	background-image: url("badges/Cross_of_the_Knights_Templar.svg");
+	background-size: 60%;
+	background-position: center;
+}
+.block.Saracens.jihad:not(.known) {
+	background-image: url("badges/Star_and_Crescent.svg");
+	background-size: 60%;
+	background-position: center;
+}
+
+.block.besieging.Franks.jihad:not(.known) {
+	background-image: url("badges/trebuchet.svg"), url("badges/Cross_of_the_Knights_Templar.svg");
+	background-size: 60%, 40%;
+	background-position: 30% 80%, 85% 15%;
+}
+.block.besieging.Saracens.jihad:not(.known) {
+	background-image: url("badges/trebuchet.svg"), url("badges/Star_and_Crescent.svg");
+	background-size: 60%, 40%;
+	background-position: 30% 80%, 85% 15%;
+}
+
+.block.r0 { transform: rotate(0deg); }
+.block.r1 { transform: rotate(-90deg); }
+.block.r2 { transform: rotate(-180deg); }
+.block.r3 { transform: rotate(-270deg); }
+.block.r0.halfhit { transform: rotate(-15deg); }
+.block.r1.halfhit { transform: rotate(-105deg); }
+.block.r2.halfhit { transform: rotate(-195deg); }
+.block.r3.halfhit { transform: rotate(-285deg); }
+
+/*
+.block.battle { filter: grayscale(60%) brightness(60%) !important }
+*/
+.block.battle { opacity: 0; pointer-events: none; }
+
+.block {
+	transition-property: top, left, transform, opacity;
+	transition-duration: 700ms, 700ms, 250ms, 250ms;
+	transition-timing-function: ease, ease, ease, linear;
+}
+
+/* BATTLE BOARD */
+
+#battle {
+	background-color: tan;
+}
+#battle_message {
+	background-color: gainsboro;
+}
+#battle_header {
+	background-color: steelblue;
+	color: white;
+}
+#FR, #ER {
+	background-color: #bda27e;
+	min-height: 0;
+}
+#EC .battle_menu_list {
+	display: none;
+}
+#FC {
+	margin: 0 auto 8px auto;
+	min-height: 100px;
+}
+#EC {
+	margin: 8px auto 0 auto;
+	min-height: 80px;
+}
+#FF, #EF {
+	min-height: 96px;
+}
+
+@media (pointer: coarse) {
+	#FF { min-height: 146px; }
+	#EF { min-height: 108px; }
+}
+
+#FC, #EC {
+	background-size: cover;
+	background-repeat: no-repeat;
+	padding: 33px 0 0 0;
+	border-bottom: 5px solid dimgray;
+	filter: drop-shadow(0px 1px 2px #0008);
+	justify-content: left;
+}
+
+#FC.c1 .battle_menu:first-child { margin-left: 30px; }
+#FC.c2 .battle_menu:first-child { margin-left: 25px; }
+#FC.c3 .battle_menu:first-child { margin-left: 20px; }
+#FC.c4 .battle_menu:first-child { margin-left: 15px; }
+#EC.c1 .battle_menu:first-child { margin-left: 30px; }
+#EC.c2 .battle_menu:first-child { margin-left: 25px; }
+#EC.c3 .battle_menu:first-child { margin-left: 20px; }
+#EC.c4 .battle_menu:first-child { margin-left: 15px; }
+
+#FC.c0, #EC.c0 { display: none; }
+#FC.c1, #EC.c1 { background-image: url('castle_1.svg'); width: 140px; }
+#FC.c2, #EC.c2 { background-image: url('castle_2.svg'); width: 220px; }
+#FC.c3, #EC.c3 { background-image: url('castle_3.svg'); width: 300px; }
+#FC.c4, #EC.c4 { background-image: url('castle_4.svg'); width: 380px; }
+
+/* LANDSCAPE MAP */
+
+@media (min-width: 2000px) {
+	#battle {
+		transform-origin: top left;
+		transform: rotate(90deg);
+	}
+	.hand {
+		width: 2475px;
+	}
+	#padmap {
+		height: 1275px;
+		width: 2475px;
+		padding: 24px 0;
+		overflow: clip;
+	}
+	#map {
+		transform: translateY(1275px) rotate(-90deg);
+		transform-origin: 0 0;
+	}
+	body.shift #padmap #map > .block.known:hover {
+		transform: rotate(90deg) scale(2) !important;
+	}
+	.road { transform: rotate(90deg); }
+	#blocks > .block { transform: rotate(90deg); }
+	#blocks > .block.r1 { transform: rotate(0deg); }
+	#blocks > .block.r2 { transform: rotate(-90deg); }
+	#blocks > .block.r3 { transform: rotate(-180deg); }
+}
+
+/* CARD AND BLOCK IMAGES */
+
+.card_back{background-image:url('cards/card_back.jpg')}
+.card_assassins{background-image:url('cards/card_assassins.jpg')}
+.card_guide{background-image:url('cards/card_guide.jpg')}
+.card_intrigue{background-image:url('cards/card_intrigue.jpg')}
+.card_jihad{background-image:url('cards/card_jihad.jpg')}
+.card_manna{background-image:url('cards/card_manna.jpg')}
+.card_winter_campaign{background-image:url('cards/card_winter_campaign.jpg')}
+.card_1{background-image:url('cards/card_1.jpg')}
+.card_2{background-image:url('cards/card_2.jpg')}
+.card_3{background-image:url('cards/card_3.jpg')}
+
+.known.block.Franks{
+	background-image: url(blocks_franks.png);
+	background-size: 800% 400%;
+}
+
+.known.block.Saracens{
+	background-image: url(blocks_saracens.png);
+	background-size: 800% 400%;
+}
+
+.known.block.Assassins{
+	background-image: url(blocks_assassins.png);
+	background-size: 100%;
+}
+
+.known.block_11{background-position:0px 0px}
+.known.block_12{background-position:-60px 0px}
+.known.block_13{background-position:-120px 0px}
+.known.block_14{background-position:-180px 0px}
+.known.block_15{background-position:-240px 0px}
+.known.block_16{background-position:-300px 0px}
+.known.block_17{background-position:-360px 0px}
+.known.block_21{background-position:-420px 0px}
+.known.block_22{background-position:0px -60px}
+.known.block_23{background-position:-60px -60px}
+.known.block_24{background-position:-120px -60px}
+.known.block_25{background-position:-180px -60px}
+.known.block_26{background-position:-240px -60px}
+.known.block_27{background-position:-300px -60px}
+.known.block_31{background-position:-360px -60px}
+.known.block_32{background-position:-420px -60px}
+.known.block_33{background-position:0px -120px}
+.known.block_34{background-position:-60px -120px}
+.known.block_35{background-position:-120px -120px}
+.known.block_36{background-position:-180px -120px}
+.known.block_37{background-position:-240px -120px}
+.known.block_41{background-position:-300px -120px}
+.known.block_42{background-position:-360px -120px}
+.known.block_43{background-position:-420px -120px}
+.known.block_44{background-position:0px -180px}
+.known.block_45{background-position:-60px -180px}
+.known.block_46{background-position:-120px -180px}
+.known.block_47{background-position:-180px -180px}
+.known.block_51{background-position:-240px -180px}
+.known.block_52{background-position:-300px -180px}
+.known.block_53{background-position:-360px -180px}
+
+.known.block_55{background-position:0px 0px}
+.known.block_56{background-position:-60px 0px}
+.known.block_57{background-position:-120px 0px}
+.known.block_61{background-position:-180px 0px}
+.known.block_62{background-position:-240px 0px}
+.known.block_63{background-position:-300px 0px}
+.known.block_64{background-position:-360px 0px}
+.known.block_65{background-position:-420px 0px}
+.known.block_66{background-position:0px -60px}
+.known.block_67{background-position:-60px -60px}
+.known.block_71{background-position:-120px -60px}
+.known.block_72{background-position:-180px -60px}
+.known.block_73{background-position:-240px -60px}
+.known.block_74{background-position:-300px -60px}
+.known.block_75{background-position:-360px -60px}
+.known.block_76{background-position:-420px -60px}
+.known.block_77{background-position:0px -120px}
+.known.block_81{background-position:-60px -120px}
+.known.block_82{background-position:-120px -120px}
+.known.block_83{background-position:-180px -120px}
+.known.block_84{background-position:-240px -120px}
+.known.block_85{background-position:-300px -120px}
+.known.block_86{background-position:-360px -120px}
+.known.block_87{background-position:-420px -120px}
+.known.block_91{background-position:0px -180px}
+.known.block_92{background-position:-60px -180px}
+.known.block_93{background-position:-120px -180px}
+.known.block_94{background-position:-180px -180px}
+.known.block_95{background-position:-240px -180px}
+.known.block_96{background-position:-300px -180px}
+.known.block_97{background-position:-360px -180px}
